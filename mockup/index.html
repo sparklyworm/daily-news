@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Headlines of the Day</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=PT+Serif:ital,wght@0,400;0,700;1,400&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --warm-white: #FBF7EF;     /* app background */
+    --ink: #2B2622;            /* primary text */
+    --muted: #9C9286;          /* secondary text */
+    --hairline: #EAE2D5;       /* dividers */
+    --accent: #B08642;         /* muted gold for numerals */
+    --serif: 'PT Serif', Georgia, serif;
+    --sans: 'PT Sans', -apple-system, sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #DFD6C6;       /* page behind the phone */
+    font-family: var(--sans);
+    padding: 32px;
+  }
+
+  /* ---- phone frame ---- */
+  .phone {
+    width: 380px;
+    height: 800px;
+    background: #1c1a17;
+    border-radius: 44px;
+    padding: 12px;
+    box-shadow: 0 30px 70px rgba(0,0,0,.35), inset 0 0 0 2px #2e2a24;
+  }
+
+  .screen {
+    width: 100%;
+    height: 100%;
+    background: var(--warm-white);
+    border-radius: 33px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ---- app content ---- */
+  .content {
+    flex: 1;
+    padding: 40px 30px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  /* eyebrow label — sans serif + accent colour (was the date's style) */
+  .eyebrow {
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .settings {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--ink);
+    padding: 4px;
+    margin: -4px -4px 0 0;
+    line-height: 0;
+    transition: transform .2s ease;
+  }
+  .settings:hover { transform: rotate(40deg); }
+
+  /* masthead — the date, now the serif hero (was the title's style) */
+  .masthead {
+    margin: 22px 0 6px;
+  }
+  .masthead .day {
+    display: block;
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 32px;
+    line-height: 1.15;
+    color: var(--ink);
+  }
+  .masthead .full {
+    display: block;
+    font-family: var(--serif);
+    font-size: 17px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  .headlines {
+    list-style: none;
+    margin-top: 14px;
+  }
+  .headlines li {
+    display: flex;
+    gap: 16px;
+    padding: 20px 0;
+    border-top: 1px solid var(--hairline);
+  }
+  .headlines li:last-child { border-bottom: 1px solid var(--hairline); }
+
+  .num {
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1.5;
+    flex-shrink: 0;
+    width: 18px;
+  }
+  .text {
+    font-family: var(--serif);
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+</style>
+</head>
+<body>
+  <div class="phone">
+    <div class="screen">
+
+      <div class="content">
+        <div class="header">
+          <div class="eyebrow">Headlines of the Day</div>
+          <button class="settings" aria-label="Settings">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="masthead">
+          <span class="day" id="day">Thursday</span>
+          <span class="full" id="full-date">4 June 2026</span>
+        </div>
+
+        <ol class="headlines">
+          <li><span class="num">1</span><span class="text">Central banks signal a coordinated pause on rate hikes as inflation eases across major economies.</span></li>
+          <li><span class="num">2</span><span class="text">A breakthrough solid-state battery promises double the range for electric vehicles by 2028.</span></li>
+          <li><span class="num">3</span><span class="text">Global climate summit closes with a landmark agreement to triple renewable capacity.</span></li>
+          <li><span class="num">4</span><span class="text">Researchers map a new layer of the human brain, reshaping our understanding of memory.</span></li>
+          <li><span class="num">5</span><span class="text">Markets rally as a major tech firm unveils its first profitable AI hardware division.</span></li>
+        </ol>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    const now = new Date();
+    const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+    const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    document.getElementById('day').textContent = days[now.getDay()];
+    document.getElementById('full-date').textContent =
+      now.getDate() + ' ' + months[now.getMonth()] + ' ' + now.getFullYear();
+  </script>
+</body>
+</html>
