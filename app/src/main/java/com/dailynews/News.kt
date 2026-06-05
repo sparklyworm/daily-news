@@ -24,13 +24,13 @@ import java.util.concurrent.TimeUnit
 
 // ---- LLM gateway (Claude / ChatGPT / Copilot) ----
 
-private fun defaultModel(provider: String) = when (provider) {
+internal fun defaultModel(provider: String) = when (provider) {
     "openai" -> "gpt-4o-mini"
     "copilot" -> "openai/gpt-4o-mini"
     else -> "claude-sonnet-4-6"
 }
 
-private fun endpoint(provider: String) = when (provider) {
+internal fun endpoint(provider: String) = when (provider) {
     "openai" -> "https://api.openai.com/v1/chat/completions"
     "copilot" -> "https://models.github.ai/inference/chat/completions"
     else -> "https://api.anthropic.com/v1/messages"
@@ -39,7 +39,7 @@ private fun endpoint(provider: String) = when (provider) {
 private val http = OkHttpClient.Builder().callTimeout(60, TimeUnit.SECONDS).build()
 private val JSON_TYPE = "application/json".toMediaType()
 
-private fun askLlm(s: SettingsData, prompt: String): String {
+internal fun askLlm(s: SettingsData, prompt: String): String {
     val model = s.model.ifBlank { defaultModel(s.provider) }
     val message = JSONArray().put(JSONObject().put("role", "user").put("content", prompt))
     val request = if (s.provider == "claude") {
