@@ -44,4 +44,8 @@ dependencies {
     implementation("androidx.work:work-runtime-ktx:2.9.1")
     implementation("org.jsoup:jsoup:1.18.1")
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
+
+    testImplementation("junit:junit:4.13.2")
+    // Real org.json so unit tests can run askLlm()'s JSON parsing (Android's stub throws).
+    testImplementation("org.json:json:20240303")
 }
